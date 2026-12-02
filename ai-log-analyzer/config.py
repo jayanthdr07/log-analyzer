@@ -70,7 +70,7 @@ def _env_num(name: str, default, cast):
 def load_settings() -> Settings:
     key = os.getenv("ANTHROPIC_API_KEY", "").strip()
     if not key or key == "replace-me":
-        # Message deliberately never includes any key material.
+       
         raise ConfigError("ANTHROPIC_API_KEY is not set. Add it to .env or your secret manager.")
 
     d = Settings(api_key=Secret(key))
