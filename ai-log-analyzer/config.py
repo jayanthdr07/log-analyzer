@@ -36,9 +36,8 @@ class Settings:
     model: str = "claude-sonnet-5-5"
     max_output_tokens: int = 1024
 
-    # Time limits (seconds). Every request has hard bounds at every layer.
     connect_timeout_s: float = 5.0
-    read_timeout_s: float = 30.0      # per attempt
+    read_timeout_s: float = 30.0      
     write_timeout_s: float = 10.0
     pool_timeout_s: float = 5.0
     total_timeout_s: float = 45.0     # across ALL attempts + backoff sleeps
