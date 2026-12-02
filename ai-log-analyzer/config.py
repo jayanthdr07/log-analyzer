@@ -40,10 +40,10 @@ class Settings:
     read_timeout_s: float = 30.0      
     write_timeout_s: float = 10.0
     pool_timeout_s: float = 5.0
-    total_timeout_s: float = 45.0     # across ALL attempts + backoff sleeps
+    total_timeout_s: float = 45.0     
 
-    # Retry policy (bounded)
-    max_attempts: int = 4             # 1 initial try + 3 retries
+   
+    max_attempts: int = 4            
     backoff_base_s: float = 0.5
     backoff_max_s: float = 8.0
 
