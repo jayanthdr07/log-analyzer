@@ -1,4 +1,4 @@
-"""Central configuration. Secrets come from the environment only, never from code."""
+"""Central configuration. Secrets come from the environment only, never from code"""
 import os
 from dataclasses import dataclass
 
@@ -47,10 +47,9 @@ class Settings:
     backoff_base_s: float = 0.5
     backoff_max_s: float = 8.0
 
-    # Input / load limits
+    
     max_log_chars: int = 100_000
     max_concurrency: int = 8
-
     log_level: str = "INFO"
 
 
