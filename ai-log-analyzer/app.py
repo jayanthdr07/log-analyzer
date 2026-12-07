@@ -37,7 +37,7 @@ class AnalyzeResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings = load_settings()          # fail fast on missing/invalid config
+    settings = load_settings()          
     setup_logging(settings.log_level)
     app.state.settings = settings
     app.state.analyzer = LogAnalyzer(settings)
@@ -102,7 +102,7 @@ async def analyze(body: AnalyzeRequest, request: Request):
                       "The AI provider is temporarily unavailable. Please retry shortly.",
                       {"Retry-After": "30"})
     except ProviderRejectedError as exc:
-        # Likely our misconfiguration (bad key) or invalid input; don't leak details.
+       
         logger.error("provider rejected request", extra={
             "event": "provider_rejected", "status": exc.status})
         return _error(502, "provider_error", "The AI provider could not process this request.")
