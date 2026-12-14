@@ -63,7 +63,7 @@ async def retry_async(operation: Callable[[int], Awaitable[T]], policy: RetryPol
         if remaining <= 0:
             raise DeadlineExceeded(attempt - 1, last)
         try:
-            # Hard cap on this attempt, regardless of what the HTTP layer does.
+           
             return await asyncio.wait_for(operation(attempt), timeout=remaining)
         except NonRetryableError:
             raise  # stop immediately
@@ -77,7 +77,7 @@ async def retry_async(operation: Callable[[int], Awaitable[T]], policy: RetryPol
 
         delay = backoff_delay(attempt, policy.base_delay, policy.max_delay)
         retry_after = getattr(last, "retry_after", None)
-        if retry_after:  # honor server hint, but still capped
+        if retry_after:  
             delay = max(delay, min(retry_after, policy.max_delay))
         if delay >= deadline - time.monotonic():
             raise DeadlineExceeded(attempt, last)
