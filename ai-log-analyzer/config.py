@@ -1,4 +1,4 @@
-"""Central configuration. Secrets come from the environment only, never from code"""
+
 import os
 from dataclasses import dataclass
 
@@ -12,7 +12,6 @@ class ConfigError(RuntimeError):
 
 
 class Secret:
-    """Wrapper that refuses to reveal its value in repr/str/logs/tracebacks."""
 
     __slots__ = ("_value",)
 
@@ -69,7 +68,6 @@ def _env_num(name: str, default, cast):
 def load_settings() -> Settings:
     key = os.getenv("ANTHROPIC_API_KEY", "").strip()
     if not key or key == "replace-me":
-       
         raise ConfigError("ANTHROPIC_API_KEY is not set. Add it to .env or your secret manager.")
 
     d = Settings(api_key=Secret(key))
