@@ -53,12 +53,13 @@ class Settings:
 
 def _env_num(name: str, default, cast):
     raw = os.getenv(name)
-    if raw is None or raw == " ":
+    if raw is None or raw == "":
         return default
     try:
         value = cast(raw)
     except ValueError as exc:
-        raise ConfigError(f"{name} must be a valid {cast.__name__}") from exc
+        raise ConfigError(f"{name} must be a valid {cast.__name__}")
+        from exc
     if value <= 0:
         raise ConfigError(f"{name} must be > 0")
     return value
