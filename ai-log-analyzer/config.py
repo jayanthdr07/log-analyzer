@@ -1,4 +1,3 @@
-
 import os
 from dataclasses import dataclass
 
@@ -6,12 +5,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
 class ConfigError(RuntimeError):
     pass
 
 
 class Secret:
+    
 
     __slots__ = ("_value",)
 
@@ -54,7 +53,7 @@ class Settings:
 
 def _env_num(name: str, default, cast):
     raw = os.getenv(name)
-    if raw is None or raw == "":
+    if raw is None or raw == " ":
         return default
     try:
         value = cast(raw)
