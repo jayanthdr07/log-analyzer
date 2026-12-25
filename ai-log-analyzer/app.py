@@ -1,4 +1,4 @@
-"""FastAPI entrypoint. Run:  uvicorn app:app --host 0.0.0.0 --port 8000"""
+
 import logging
 import re
 import time
