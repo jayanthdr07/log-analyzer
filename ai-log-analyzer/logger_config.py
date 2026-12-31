@@ -45,7 +45,7 @@ class JsonFormatter(logging.Formatter):
             if hasattr(record, field):
                 payload[field] = getattr(record, field)
         if record.exc_info:
-            # Type only: exception text can echo payloads or URLs.
+
             payload["exception"] = record.exc_info[0].__name__
         return json.dumps(payload, default=str)
 
@@ -56,6 +56,6 @@ def setup_logging(level: str = "INFO") -> None:
     root = logging.getLogger()
     root.handlers[:] = [handler]
     root.setLevel(level)
-    # httpx logs full request URLs at INFO; keep it quiet.
+
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("httpcore").setLevel(logging.WARNING)
